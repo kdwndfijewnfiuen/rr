@@ -1,3 +1,4 @@
+
 #import "Menu.h"
 #import <UIKit/UIKit.h>
 
@@ -33,24 +34,19 @@ static void addPatches(void) {
            offsets:@[@"0x8A5F0"] hexPatches:@[@"0xC7050014"]];
 
     [menu addPatch:@"クリアタイム約10秒" description:@""
-           offsets:@[@"0x33FAA0", @"0x33FAE0", @"0x33FB20",
-                     @"0x33FB60", @"0x33FBA0", @"0x33FDA4"]
-        hexPatches:@[@"0x420180D2", @"0x420180D2", @"0x420180D2",
-                     @"0x420180D2", @"0x420180D2", @"0x420180D2"]];
+       offsets:@[@"0x33FAA0", @"0x33FAE0", @"0x33FB20",
+                 @"0x33FB60", @"0x33FBA0", @"0x33FDA4"]
+       hexPatches:@[@"0x420180D2", @"0x420180D2", @"0x420180D2",
+                    @"0x420180D2", @"0x420180D2", @"0x420180D2"]];
 
     [menu addPatch:@"でかぷに" description:@""
-           offsets:@[@"0x1F8FD8", @"0x1F9664"]
-        hexPatches:@[@"0x790080D2", @"0x7A0080D2"]];
+       offsets:@[@"0x1F8FD8", @"0x1F9664"]
+       hexPatches:@[@"0x790080D2", @"0x7A0080D2"]];
 
-    // HTML's initial same-type selection is index 0 => MOVZ X27, #3.
     [menu addPatch:@"同じ色" description:@"初期選択：赤"
-           offsets:@[@"0x1F8FE4", @"0x1F9668"]
-        hexPatches:@[@"0x7B0080D2", @"0x7B0080D2"]];
+       offsets:@[@"0x1F8FE4", @"0x1F9668"]
+       hexPatches:@[@"0x7B0080D2", @"0x7B0080D2"]];
 
-    // Dynamic controls are exposed with the same initial values as the HTML.
-    // Their live patch regeneration is intentionally marked as a follow-up item
-    // because r16Menu's public API in the supplied template has no value-change
-    // callback; silently pretending these sliders are live would be misleading.
     [menu addSlider:@"倍速（設定値）" description:@"HTML初期値：2"
        initialValue:2.0 minValue:1.0 maxValue:5.0];
 
