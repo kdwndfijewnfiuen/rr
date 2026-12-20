@@ -1,0 +1,9 @@
+Package: com.iosmod.puniywp
+Name: PuniYWP r16Menu
+Depends: mobilesubstrate, com.rednick16.r16menu
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Puni YWP r16Menu port
+Maintainer: iosmod
+Author: iosmod
+Section: Tweaks
